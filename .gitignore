@@ -1,0 +1,35 @@
+# Separate git repository with its own remote
+/RampDoor/
+
+# Installed packages, Gradle caches and transfer bundles
+/_claude_transfer/
+
+# Build output
+/Claude outputs/
+/GlbSurfaceVoxelizer/*.exe
+/mmu_ship/output/
+
+# Results of the scripts in this folder (run the scripts to get them back)
+/glb_orthographic_projections.png
+/glb_surface_voxel*
+/glb_world_space_triangles.bin
+/reference_*_grid.png
+/reference_image_analysis.json
+/spacecraft_240_interior*
+/spacecraft_material_*
+/spacecraft_surface_geometry_240*
+
+# Copied from a personal Minecraft world, holds the player's account id
+/target_world_level.dat
+
+# Caches and automatic backups
+__pycache__/
+*.pyc
+*.blend1
+/optix7cache.db
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
