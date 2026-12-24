@@ -1,0 +1,12 @@
+# the normal way up, down again, and up from the other call post while the platform is still there
+build 0
+cmd gamemode survival @a
+yellow
+ride 1 0 4 shot
+yellow
+ride 1 4 0
+green
+ride 1 0 2 south
+count mmu.ab = 0
+count mmu.new = 0
+count mmu.seat = 0

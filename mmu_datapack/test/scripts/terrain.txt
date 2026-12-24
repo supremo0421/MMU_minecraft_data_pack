@@ -1,0 +1,39 @@
+# rock 11 high beside the lift, a 3 high step under half of the platform, a pond, a ledge below one call post, a tree at the other
+cmd fill -30 -60 -20 -22 -50 -12 stone
+cmd fill 4 -60 6 8 -58 11 stone
+cmd fill -14 -61 4 -6 -61 14 water
+cmd fill -4 -60 0 2 -60 5 stone
+cmd fill 6 -57 12 12 -56 16 oak_leaves[persistent=true]
+cmd fill 9 -60 14 9 -57 14 oak_log
+build 0
+pos
+verify
+cmd gamemode survival @a
+cmd summon pig @(109,32,5) {Tags:["tpig"],PersistenceRequired:1b,NoAI:1b}
+cmd summon villager @(110,32,8) {Tags:["tvil"],PersistenceRequired:1b,NoAI:1b}
+cmd summon oak_boat @(115,32,6) {Tags:["tboat"]}
+cmd summon cow @(114,41,8) {Tags:["tcow"],PersistenceRequired:1b,NoAI:1b}
+wait 10
+ride 1 1 4
+where tpig
+where tvil
+where tboat
+where tcow
+ground -57 -59 -60
+ride 1 4 0
+where tpig
+where tvil
+where tboat
+where tcow
+pos
+ride 1 0 2 tp
+where tpig
+where tcow
+ride 1 2 3 relog
+state 1
+count mmu.seat = 0
+post s 4
+coming
+cmd tp @a @(111,-10,6.5)
+leaves 4
+verify

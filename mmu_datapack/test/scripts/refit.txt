@@ -1,0 +1,28 @@
+pack old_v1.zip
+build 3
+count mmu.ship = 1
+count mmu.part
+cmd gamemode survival @a
+look 112 50 0 104 51 0
+wait 20
+pos
+pack mmu_ship_datapack.zip
+wait 1210
+cmd execute as @a run trigger mmu.refit
+wait 10
+pos
+until mmu.v2 1 900
+wait 20
+verify
+forced 0
+count mmu.part
+count mmu.new = 0
+count mmu.ship = 1
+pos
+ride 1 1 4
+ride 1 4 0
+ride 3 1 2
+verify
+remove
+gone
+forced 0

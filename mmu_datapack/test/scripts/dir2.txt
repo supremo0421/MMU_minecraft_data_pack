@@ -1,0 +1,31 @@
+build 2
+verify
+forced 0
+cmd gamemode survival @a
+ride 1 1 4
+ride 1 4 0
+ride 1 0 2
+ride 2 2 1
+ride 2 1 2
+ride 3 1 2
+ride 3 2 1
+cmd gamemode creative @a
+cmd summon zombie @(60,-1,30) {NoAI:1b,PersistenceRequired:1b,equipment:{head:{id:"minecraft:stone_button"}}}
+look 93 41 1.4 93 42.6 3
+wait 16
+where mmu.open
+count mmu.open = 1
+look 173.5 61 0 167.5 66.4 0
+wait 100
+text mmu.c_nav
+text mmu.c_near
+snap dir2_bridge
+look 172.2 61 5 169.9 62.55 5
+click
+wait 25
+count mmu.eoff = 1
+verify
+mspt
+remove
+gone
+forced 0

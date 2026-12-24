@@ -1,0 +1,72 @@
+build 0
+cmd gamemode creative @a
+cmd time set 14000
+cmd gamerule spawn_mobs false
+cmd summon cow ~20 ~ ~20 {NoAI:1b}
+cmd summon zombie @(60,-1,30) {NoAI:1b,PersistenceRequired:1b,CustomName:"시험 좀비"}
+cmd summon zombie @(150,-1,-50) {NoAI:1b,PersistenceRequired:1b}
+look 176.5 61 0 167.5 67 0
+wait 120
+text mmu.h1
+text mmu.h2
+text mmu.h3
+text mmu.h4
+text mmu.c_nav
+text mmu.c_ship
+text mmu.c_lift
+text mmu.c_crew
+text mmu.c_near
+text mmu.c_log
+text mmu.c_eng
+text mmu.c_deck
+text mmu.c_dmg
+text mmu.c_sky
+text mmu.mr0
+text mmu.mr17
+look 172.2 61 5 169.9 62.55 5
+wait 5
+click
+wait 25
+count mmu.eoff = 1
+text mmu.c_ship
+click
+wait 25
+count mmu.eoff = 0
+look 172.2 61 4 169.9 62.55 4
+click
+wait 5
+cmd execute as @e[tag=mmu.ship] run scoreboard players operation #tz mmu.v = @s mmu.zm
+isscore #tz mmu.v 1
+text mmu.h3
+look 172.2 61 3 169.9 62.55 3
+click
+wait 5
+click
+wait 5
+cmd execute as @e[tag=mmu.ship] run scoreboard players operation #tz mmu.v = @s mmu.zm
+isscore #tz mmu.v 3
+look 172.2 61 -2 169.9 62.55 -2
+click
+wait 10
+look 172.2 61 -3 169.9 62.55 -3
+click
+wait 10
+look 172.2 61 2 169.9 62.55 2
+click
+wait 25
+count mmu.alert = 1
+text mmu.h2
+click
+wait 25
+count mmu.alert = 0
+text mmu.c_log
+block 209 46 23
+cmd fill @[200,40,20] @[230,60,45] air strict
+wait 3
+block 209 46 23
+wait 80
+score #hull mmu.v
+text mmu.c_dmg
+text mmu.h2
+text mmu.c_log
+mspt

@@ -1,0 +1,50 @@
+build 0
+cmd gamemode creative @a
+look 112 41 0 104 42.6 0
+wait 20
+count mmu.open = 0
+snap hall_doors_closed
+look 107.6 41 0 104 42.6 0
+wait 1
+snap section_opening
+wait 1
+snap section_opening2
+wait 12
+count mmu.open = 1
+snap section_open
+walk 60
+wait 30
+pos
+count mmu.open = 0
+look 93 41 0 93 42.6 3
+wait 16
+count mmu.open = 0
+snap room_closed
+look 93 41 1.4 93 42.6 3
+wait 16
+count mmu.open = 1
+snap room_open
+walk 24
+wait 10
+pos
+count mmu.open = 0
+where mmu.open
+look 93 41 9 93 42.6 3
+wait 20
+where mmu.open
+count mmu.open = 0
+look 182 41 0 186 42.6 0
+wait 20
+count mmu.open = 1
+snap blast_open
+cmd gamemode spectator @a
+wait 20
+count mmu.open = 0
+snap blast_closed
+look 176 62 0 179 62 0
+wait 20
+snap cockpit_closed
+look 96 32 0 92 33.5 3
+wait 20
+snap cargo_closed
+mspt

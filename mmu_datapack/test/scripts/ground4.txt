@@ -1,0 +1,21 @@
+# stepping off stops the countdown, stepping on starts it again; standing in the light while the platform comes down
+build 3
+cmd gamemode survival @a
+post n 3
+coming
+walkto 110.7 1.9
+walkto 112 6.5
+wait 20
+isstate 1 3
+walkto 112 1
+wait 70
+isstate 1 3
+waits 20
+walkto 112 6.5
+leaves 3
+post s 1
+walkto 113.3 11.1
+walkto 112 6.5
+wait 10
+coming
+leaves 1 70

@@ -1,0 +1,35 @@
+# other floor while it comes down and while it waits, the stand, a cow in the light, a deck calls the waiting platform
+build 0
+cmd gamemode survival @a
+cmd summon cow @(109,-10,6) {Tags:["tcow"],PersistenceRequired:1b,NoAI:1b}
+post n 1
+wait 20
+post n 4
+bar 내려오는 중
+coming
+where tcow
+waits 10
+bar 5F
+post n 2
+isstate 1 3
+waits 10
+bar 3F
+walkto 110.7 1.9
+walkto 112 6.5
+leaves 2
+where tcow
+ride 1 2 0
+stand 0
+bar 여기가 지상입니다
+isstate 1 0
+green
+ride 1 0 3 stand
+yellow
+post s 4
+coming
+waits 20
+ride 1 1 3
+yellow
+verify
+count mmu.new = 0
+count mmu.seat = 0

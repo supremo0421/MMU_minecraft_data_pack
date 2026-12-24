@@ -1,0 +1,16 @@
+end
+build 0
+verify
+ride 1 1 4
+heights
+ride 1 4 0
+pos
+look 112 -54 6 112 -53 10
+wait 20
+snap end_ground
+ride 1 0 2 south
+ride 2 2 1
+ride 3 1 2
+remove
+gone
+forced 0

@@ -1,0 +1,26 @@
+# double click, leaving the game while it comes down, the ground is raised under the waiting platform, removal
+build 2
+cmd gamemode survival @a
+post n 2
+click
+wait 30
+relog
+coming
+waits 20
+cmd tp @a @(112,-10,0)
+cmd fill @[107,-10,4] @[117,-9,9] stone
+tostate 1 0 1300
+green
+post s 4
+isstate 1 3
+heights
+ground -58 -60 -60
+green
+waits 20
+cmd tp @a @(111,-8,6)
+leaves 4
+ride 1 4 0
+verify
+remove
+gone
+forced 0

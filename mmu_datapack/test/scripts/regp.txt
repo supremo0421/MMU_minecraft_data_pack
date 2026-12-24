@@ -1,0 +1,22 @@
+# a ship built with the version before: only the ground station changes, wherever the platform is
+pack old_v2.zip
+build 3
+cmd gamemode survival @a
+count mmu.btn = 105
+ride 1 4 0
+pack mmu_ship_datapack.zip
+wait 10
+green
+count mmu.btn = 129
+count mmu.g3 = 1
+heights
+ride 1 0 2 stand
+ride 1 2 4
+yellow
+count mmu.btn = 114
+ride 1 0 3 south
+verify
+count mmu.new = 0
+remove
+gone
+forced 0

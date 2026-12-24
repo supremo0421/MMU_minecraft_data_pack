@@ -1,0 +1,10 @@
+build 0
+verify
+cmd gamerule random_tick_speed 2000
+wait 260
+verify
+cmd gamerule random_tick_speed 3
+mspt
+remove
+gone
+forced 0
