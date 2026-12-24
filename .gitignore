@@ -9,6 +9,9 @@
 /GlbSurfaceVoxelizer/*.exe
 /mmu_ship/output/
 
+# Unpacked copy of the *_obj.zip beside it, its paths are too long for Windows
+/Meshy_AI_Spacecraft_Hull_3D_Re_0719170543_image-to-3d-texture_obj/
+
 # Results of the scripts in this folder (run the scripts to get them back)
 /glb_orthographic_projections.png
 /glb_surface_voxel*
