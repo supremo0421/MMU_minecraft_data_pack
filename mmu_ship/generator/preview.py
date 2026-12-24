@@ -13,7 +13,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 what = sys.argv[1] if len(sys.argv) > 1 else 'all'
 if what in ('all','ext'):
     parts = render.ortho_views(S, 5)
-    render.sheet(parts, 'MMU 함선 외형 초안', f'{OUT}/ext.png')
+    render.sheet(parts, 'MMU 원래 외관 + 구현된 내부', f'{OUT}/ext.png')
     render.iso(S, 6, 35, 28).save(f'{OUT}/iso.png')
     render.iso(S, 6, 215, 28).save(f'{OUT}/iso2.png')
 if what in ('all','plan'):
@@ -21,8 +21,8 @@ if what in ('all','plan'):
         fl, cl = DECKS[deck]
         labs = [(x, z, t) for (d, x, z, t) in S.labels if d == deck]
         render.plan(S, fl, min(cl, 3), f'{DECK_LABEL[deck]} 데크 평면도 (바닥 y={fl})', 9, labs).save(f'{OUT}/plan_{deck}.png')
-    render.section(S, 12, '단면 (좌현 객실 열, z=12)', 7).save(f'{OUT}/sec_p.png')
-    render.section(S, 20, '단면 (중앙 통로, z=20)', 7).save(f'{OUT}/sec_c.png')
+    render.section(S, 28, '단면 (좌현 객실 열, z=28)', 7).save(f'{OUT}/sec_p.png')
+    render.section(S, 36, '단면 (중앙 통로, z=36)', 7).save(f'{OUT}/sec_c.png')
 if what in ('all','cut'):
     for deck in ('C','B','A'):
         fl, cl = DECKS[deck]

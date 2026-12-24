@@ -7,7 +7,7 @@ import sys, json, os
 sys.path.insert(0, str(GEN))
 exec((GEN / 'build_mmu.py').read_text(encoding='utf-8'))
 import verify, export
-seen, rep = verify.audit(S, STOPS, (SX, SZ), [(x, 1, z) for x in range(41, 51) for z in (9, 10, 16, 17)])
+seen, rep = verify.audit(S, STOPS, (SX, SZ), [(x, 1, z) for x in range(91, 101) for z in (25, 26, 32, 33)])
 bad = [r for r in rep if r[2] == 0 or not r[3]]
 assert not WARN, WARN
 from shipdefs import lamp_cells, panel_cells
@@ -39,3 +39,4 @@ npal, nblocks = export.export(S, 'mmu', OUT, manifest)
 print('exported palette', npal, 'blocks', nblocks, 'lamps', len(S.lamps), 'panels', len(S.panels), 'doors', len(ENTRANCES),
       'buttons', len(BUTTONS), 'ramp blocks', len(RAMP['blocks']))
 print(os.path.getsize(OUT + '/mmu.nbt'), os.path.getsize(OUT + '/mmu.json'))
+print('Reachable and lit rooms:', len(rep), '/', len(rep))

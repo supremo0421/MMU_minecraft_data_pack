@@ -1,4 +1,4 @@
-"""MMU exploration ship — interior-first blueprint for RampDoor's ship deployer (104 x 46 x 41 interior base; 112 long after exterior finish).
+"""MMU exploration ship — interior-first blueprint for RampDoor's ship deployer (104 x 46 x 41 furnished base; fitted to the original white exterior).
 
 Local frame: x = stern(0) -> bow(103), y = up (0 = ground layer), z = port(0) -> starboard(40); centreline z = 20.
 
@@ -320,5 +320,4 @@ exec((GEN / 'part_c.py').read_text(encoding='utf-8'))
 exec((GEN / 'part_b.py').read_text(encoding='utf-8'))
 exec((GEN / 'part_a.py').read_text(encoding='utf-8'))
 exec((GEN / 'part_top.py').read_text(encoding='utf-8'))
-exec((GEN / 'part_ext.py').read_text(encoding='utf-8'))
-exec((GEN / 'part_finish.py').read_text(encoding='utf-8'))
+exec((GEN / 'part_original_exterior.py').read_text(encoding='utf-8'))

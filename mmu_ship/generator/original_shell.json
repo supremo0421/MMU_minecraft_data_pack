@@ -1,0 +1,133 @@
+{
+  "source": "../output/mmu_ship.blend",
+  "sourceSha256": "2429cc9e24efcc08f1de97b4a5b5f4cdba1a4d527fb90c838f24ed3be532c2c2",
+  "originalGlbSha256": "9d17065b9608b1fcad93893e00e83912ac0ec40a22ab606e0490a5d8e1c4c491",
+  "gridShape": [
+    320,
+    87,
+    73
+  ],
+  "voxelPitch": 1.0000000476837159,
+  "mapping": "x=160-worldX; y=worldZ; z=36+worldY",
+  "sourceCollections": [
+    "MMU_HULL",
+    "MMU_SUPERSTRUCTURE",
+    "MMU_ENGINE",
+    "MMU_LANDING_GEAR",
+    "MMU_DETAIL"
+  ],
+  "surfaceAssignment": "Exact nearest triangle from the original evaluated mesh; only MMU_Canopy uses sf_canopy_glass_curve.",
+  "shellSha256": "6a4db7164699541c8db281fb80d3461c053b07c92c18a3414b20fdff4c341556",
+  "glassPlacement": "Full canopy glass band with quarter-curve blocks only at the upper/lower edges of tall front-glass columns.",
+  "frontClosure": [
+    [
+      42,
+      292,
+      23,
+      48
+    ],
+    [
+      43,
+      294,
+      17,
+      54
+    ],
+    [
+      44,
+      296,
+      16,
+      55
+    ],
+    [
+      45,
+      298,
+      18,
+      53
+    ],
+    [
+      46,
+      299,
+      17,
+      54
+    ],
+    [
+      47,
+      300,
+      15,
+      56
+    ],
+    [
+      48,
+      301,
+      14,
+      57
+    ],
+    [
+      49,
+      303,
+      15,
+      56
+    ],
+    [
+      50,
+      305,
+      16,
+      55
+    ],
+    [
+      51,
+      306,
+      14,
+      57
+    ],
+    [
+      52,
+      308,
+      15,
+      56
+    ],
+    [
+      53,
+      309,
+      13,
+      58
+    ],
+    [
+      54,
+      311,
+      15,
+      56
+    ],
+    [
+      55,
+      311,
+      12,
+      59
+    ],
+    [
+      56,
+      313,
+      16,
+      55
+    ],
+    [
+      57,
+      313,
+      15,
+      56
+    ],
+    [
+      58,
+      313,
+      15,
+      56
+    ],
+    [
+      59,
+      313,
+      16,
+      55
+    ]
+  ],
+  "frontClosureReason": "Original render-only glazing omits end caps; close the front along the existing side-glass boundary for Minecraft."
+}
