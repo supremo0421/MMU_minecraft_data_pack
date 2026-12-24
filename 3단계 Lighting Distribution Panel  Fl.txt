@@ -1,0 +1,104 @@
+3단계 Lighting Distribution Panel / Floor Lighting Control Panel을 구현해주세요.
+배전반 이미지는 첨부 이미지대로
+이 장치는 천장이나 높은 위치에 설치된 조명을 직접 찾아가 설정할 필요 없이, 여러 조명을 층/구역/그룹 단위로 원격 제어하기 위한 배전반입니다.
+기존 개별 조명 시스템과 Lighting Settings GUI는 유지하며, 개별 조명 GUI를 대체하지 않습니다.
+기존 조명이 가지고 있는:
+- Floor ID
+- Zone ID
+- Group ID
+- Local Override
+정보를 이용하여 제어 대상을 분류합니다.
+예:
+```
+F1
+├─ HANGAR
+│  ├─ MAIN_LIGHTS
+│  ├─ FLOODLIGHTS
+│  └─ EMERGENCY
+│
+├─ SHAFT
+│  ├─ SHAFT_LIGHTS
+│  └─ EMERGENCY
+│
+└─ CORRIDOR_A
+   ├─ MAIN_LIGHTS
+   └─ GUIDANCE
+```
+배전반에서는 다음 범위 중 하나를 선택해 조명을 제어할 수 있어야 합니다.
+- Entire Floor
+- Selected Zone
+- Selected Group
+- Emergency Lights Only
+예:
+Floor F1 → Entire Floor
+또는
+F1 → Hangar → Floodlights
+선택한 대상에 다음 설정을 일괄 적용할 수 있도록 합니다.
+- Power On / Off
+- Brightness
+- Color
+- Light Mode
+필요하면 Redstone 동작도 제어할 수 있게 합니다.
+조명의 설치 구조와 관련된 설정은 기본적으로 배전반에서 변경하지 않습니다.
+예:
+- Floodlight Direction
+- Rotation
+- Beam Angle
+- 개별 설치 방향
+이러한 값은 Lighting Settings GUI에서 개별적으로 설정합니다.
+즉 배전반에서 밝기를 조절했다고 모든 투광등의 방향이나 조사각이 초기화되어서는 안 됩니다.
+Local Override = OFF
+- 배전반의 명령 적용
+Local Override = ON
+- 해당 조명의 개별 설정 보호
+- 일반 일괄 변경 대상에서 제외
+필요하면 배전반 GUI에 현재 Override 상태인 조명 개수를 표시합니다.
+Emergency 탭에서는 다음 상태를 제공해주세요.
+- Normal
+- Alert
+- Lockdown
+- Evacuation
+Emergency Light들을 대상으로:
+- 경고등 On/Off
+- Red / Amber
+- Static / Blink / Pulse / Alarm
+- Siren On/Off
+- Warning / Alarm / Critical
+등을 일괄 제어할 수 있도록 합니다.
+예를 들어 Activate Emergency를 누르면 선택한 층 또는 구역의 비상등과 사이렌이 함께 작동할 수 있어야 합니다.
+레퍼런스 이미지처럼 다음 탭을 사용합니다.
+- Overview
+- Zones
+- Emergency
+- Presets
+- Settings
+Overview:
+- 현재 층
+- 전체 전원
+- 전체 밝기
+- 현재 상태
+- 조명 개수
+Zones:
+- Zone 목록
+- Group 목록
+- 선택 영역 일괄 제어
+Emergency:
+- Normal / Alert / Lockdown / Evacuation
+- Emergency Light 및 Siren 제어
+Presets:
+- Normal Operation
+- Hangar Work
+- Night Mode
+- Emergency Alert
+- Evacuation
+- 사용자 프리셋 저장 가능
+Settings:
+- Panel Name
+- Floor ID
+- 기본 Zone
+- 중앙 제어 시스템 연동을 위한 확장 설정
+Lighting Settings GUI = 한 개 조명을 정밀하게 설정
+Lighting Distribution Panel = 여러 조명을 운영/관리
+두 GUI의 역할을 섞지 마세요.
+기존 개별 설정값을 가능한 한 보존하면서 배전반이 필요한 속성만 일괄 변경하도록 구현해주세요.
+향후 여러 층의 배전반을 하나의 Central Lighting Console에서 통합 관리할 수 있도록 확장 가능한 구조로 작성해주세요.

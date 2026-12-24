@@ -1,0 +1,49 @@
+"""Run against output/mmu_ship.blend to independently verify saved scene."""
+import bpy, json
+from mathutils import Vector
+from pathlib import Path
+s=bpy.context.scene
+assert s.unit_settings.system=='METRIC'
+assert all(bpy.data.objects.get(n) and bpy.data.objects[n].type=='CAMERA' for n in ['SIDE','FRONT','TOP','PERSPECTIVE'])
+assert all(bpy.data.collections.get('MMU_'+n) for n in ['REFERENCE','HULL','SUPERSTRUCTURE','ENGINE','LANDING_GEAR','DETAIL'])
+dg=bpy.context.evaluated_depsgraph_get()
+obs=[o for o in s.objects if o.type=='MESH' and not o.hide_render]
+points=[o.evaluated_get(dg).matrix_world@Vector(p) for o in obs for p in o.evaluated_get(dg).bound_box]
+dim=[max(p[i] for p in points)-min(p[i] for p in points) for i in range(3)]
+assert all(abs(a-b)<.01 for a,b in zip(dim,[320,72,86]))
+assert len(obs)>20
+assert bpy.data.images.get('mmu_ship_reference.png').packed_file
+result={'saved_blend_reopened':True,'dimensions_m':dim,'mesh_objects':len(obs),'cameras':sum(o.type=='CAMERA' for o in bpy.data.objects),'packed_reference':True}
+result['stage']=s.get('stage')
+result['window_count_both_sides']=s.get('paired_window_count',0)
+result['packed_reference_count']=sum(bool(i.packed_file) for i in bpy.data.images)
+if s.get('deck_floor_levels_m'):
+    assert all(bpy.data.scenes.get(n) for n in ['MMU_EXTERIOR','MMU_CUTAWAY','MMU_PLAN_A','MMU_PLAN_B','MMU_PLAN_C'])
+    assert all(bpy.data.objects.get('MMU_Deck_'+d+'_Floor') for d in 'ABC')
+    zones=[o for o in s.objects if o.get('blockout_only')]
+    assert len(zones)==15
+    hull=bpy.data.objects['MMU_MainHull'].evaluated_get(dg)
+    outside=[]
+    for ob in zones:
+        for v in ob.data.vertices:
+            p=v.co
+            hit,loc,normal,index=hull.ray_cast(Vector((p.x,100,p.z)),Vector((0,-1,0)))
+            if not hit or loc.y+0.1<abs(p.y):outside.append(ob.name);break
+    assert not outside,outside
+    result['interior_decks']=3
+    result['room_zones_both_sides']=len(zones)*2
+    result['room_zone_vertices_inside_hull']=True
+    result['interior_view_scenes_verified']=True
+if s.get('mechanical_scope'):
+    for name in ['MMU_Drive_Pair_NozzleLiner','MMU_Drive_Center_GuideVanes','MMU_Intake_CompressorVanes','MMU_UtilityTrunk_00','MMU_EngineFeed_00']:
+        assert bpy.data.objects.get(name),name
+    result['mechanical_objects_verified']=True
+if s.get('paired_window_count'):
+    assert s['paired_window_count']>=80
+    assert any(o.name.startswith('MMU_ForwardRoofPanel') for o in obs)
+    assert any(o.name.startswith('MMU_RibLongitudinalTie') for o in obs)
+Path(bpy.data.filepath).with_name('reopen_validation.json').write_text(json.dumps(result,indent=2))
+print('REOPEN_VALIDATION_SUCCESS',result)
+
+
+
